@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>威諺與明明的喜餅</title>
+<meta name="claude:search" content="A one-page wedding story site in Traditional Chinese, meant to be opened from a QR code printed in a wedding cookie box. It shows the couple's names and date over a red and gold hero, the story of how they met, a photo timeline from first meeting to wedding, a swipeable photo gallery and a thank-you note. Like a digital wedding card or 喜帖 page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf8,#1a0a0c);--ink:light-dark(#2b1416,#f7e9e6);--soft:light-dark(#6e4a4c,#d6b9b5);
+--red:light-dark(#a3172a,#6e0e1b);--red2:light-dark(#c42a3a,#8d1626);--gold:light-dark(#c8962e,#e2b65a);
+--blush:light-dark(#fbe6e2,#2a1215);--card:light-dark(#ffffff,#24100f);--line:light-dark(#f0d3cd,#3d1c1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.15;margin:0}
+h2{font-size:clamp(30px,6vw,44px);font-weight:700;color:var(--red2)}
+p{margin:0 0 1em}
+img,svg.ph{display:block;width:100%;height:100%;object-fit:cover}
+.band{padding-block:clamp(48px,8vw,96px);padding-inline:max(5vw,18px)}
+.wrap{max-width:1040px;margin:0 auto}
+.narrow{max-width:640px;margin:0 auto}
+/* hero */
+.hero{background:var(--red);color:#fff8ef;position:relative;overflow:hidden;padding-top:28px}
+.hero::before,.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(232,190,100,.35);pointer-events:none}
+.hero::before{left:-180px;top:-140px}.hero::after{right:-200px;bottom:-160px;width:520px;height:520px}
+.hero .wrap{display:grid;gap:28px;align-items:center;grid-template-columns:minmax(0,1fr);position:relative}
+@media(min-width:760px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px}}
+.frame{background:#fff8ef;padding:12px 12px 44px;border-radius:4px;box-shadow:0 24px 50px rgba(40,0,6,.35);transform:rotate(-2deg);max-width:440px;margin:0 auto;width:100%;position:relative}
+.frame .pic{aspect-ratio:4/5;overflow:hidden;border-radius:2px}
+.frame figcaption{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#8a4a4a;font:500 15px "Noto Serif TC",serif}
+.xi{font:900 clamp(56px,12vw,84px)/1 "Noto Serif TC",serif;color:var(--gold);margin-bottom:12px}
+.hero h1{font-size:clamp(44px,9vw,72px);font-weight:900;letter-spacing:.02em}
+.hero h1 span{color:var(--gold);font-weight:500;padding:0 .2em}
+.date{display:inline-block;margin-top:20px;padding:8px 18px;border:1px solid rgba(232,190,100,.7);border-radius:999px;font:500 18px "Noto Serif TC",serif;color:#ffe9c0}
+.lede{margin-top:20px;font-size:18px;color:#ffe3dc;max-width:28em}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.nav a{color:#fff8ef;text-decoration:none;font-size:15px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.12);min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.24);outline:2px solid var(--gold);outline-offset:2px}
+.scallop{height:22px;background:radial-gradient(circle at 11px 0,var(--red) 11px,transparent 12px) 0 0/22px 22px repeat-x}
+/* story */
+.story .wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.story .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center}}
+.story .pic{aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--blush);max-width:380px;width:100%;margin:0 auto}
+.story h2{margin-bottom:20px}
+.story .body{color:var(--ink)}
+/* timeline */
+.tl{background:var(--blush)}
+.tl h2{text-align:center;margin-bottom:40px}
+.steps{list-style:none;margin:0 auto;padding:0;max-width:880px;position:relative}
+.steps::before{content:"";position:absolute;left:22px;top:8px;bottom:8px;width:2px;background:var(--gold);opacity:.6}
+.step{position:relative;padding-left:62px;margin-bottom:44px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.step:last-child{margin-bottom:0}
+.dot{position:absolute;left:8px;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red2);color:#fff;display:grid;place-items:center;font:700 15px "Noto Serif TC",serif;box-shadow:0 0 0 5px var(--blush)}
+.when{color:var(--gold);font:700 16px "Noto Serif TC",serif}
+.step h3{font-size:24px;margin:2px 0 8px;color:var(--ink)}
+.step p{color:var(--soft);margin:0}
+.step .pic{aspect-ratio:3/2;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(120,20,30,.15)}
+.step .pic.tall{aspect-ratio:2/3;max-width:360px;width:100%;justify-self:center}
+@media(min-width:700px){.step{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px}}
+/* gallery */
+.gal h2{margin-bottom:8px}
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.galhead p{color:var(--soft);margin:0}
+.btns{display:flex;gap:10px}
+.btns button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--red2);background:var(--card);color:var(--red2);font-size:22px;cursor:pointer}
+.btns button:hover{background:var(--red2);color:#fff}
+.btns button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.track figure{flex:0 0 min(78%,320px);scroll-snap-align:start;margin:0;aspect-ratio:3/4;border-radius:12px;overflow:hidden}
+/* thanks */
+.thanks{background:var(--red);color:#fff8ef;text-align:center}
+.thanks h2{color:var(--gold);margin-bottom:24px}
+.thanks p{color:#ffe7e0;font-size:18px}
+.sign{margin-top:28px;font:700 26px "Noto Serif TC",serif;color:#fff8ef}
+.foot{margin-top:40px;font-size:14px;color:#f2c6bf}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="xi">囍</div>
+      <h1 id="names">威諺<span>&amp;</span>明明</h1>
+      <div class="date" id="date">2027 年 1 月 30 日（六）</div>
+      <p class="lede" id="lede">謝謝你收下我們的喜餅。掃了這個 QR Code，就讓我們跟你說說我們的故事。</p>
+      <nav class="nav" aria-label="頁面導覽">
+        <a href="#story">我們的故事</a><a href="#timeline">一路走來</a><a href="#gallery">照片</a><a href="#thanks">謝謝你</a>
+      </nav>
+    </div>
+    <figure class="frame" style="margin:0 auto"><div class="pic" id="heroPic"></div><figcaption id="heroCap">威諺 &amp; 明明</figcaption></figure>
+  </div>
+</header>
+<div class="scallop" aria-hidden="true"></div>
+
+<section class="band story" id="story">
+  <div class="wrap">
+    <div class="pic" id="storyPic"></div>
+    <div>
+      <h2>我們的故事</h2>
+      <div class="body" id="storyText"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tl" id="timeline">
+  <h2>一路走來</h2>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<section class="band gal" id="gallery">
+  <div class="wrap">
+    <div class="galhead">
+      <div><h2>生活小片段</h2><p>左右滑動，看不完的回憶</p></div>
+      <div class="btns"><button id="prev" aria-label="上一張">‹</button><button id="next" aria-label="下一張">›</button></div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="照片集"></div>
+  </div>
+</section>
+
+<section class="band thanks" id="thanks">
+  <div class="narrow">
+    <h2>謝謝你</h2>
+    <div id="thanksText"></div>
+    <div class="sign" id="sign">威諺 &amp; 明明 敬上</div>
+    <div class="foot">目前的文字與圖片皆為範例，之後會換成我們的照片和故事。</div>
+  </div>
+</section>
+
+<script>
+{
+/* ===== 要修改內容，只需要改這一段 =====
+   photo: 填入照片檔名（例如 "photos/hero.jpg"），留空 "" 就會顯示範例插圖；pos 可調整照片裁切位置（例如 "50% 20%" 表示偏上）；tall:true 讓時間軸照片變成直式 */
+const SITE = {
+  date: "2027 年 1 月 30 日（六）",
+  heroPhoto: "photos/cover.jpg",
+  heroPos: "50% 60%",
+  storyPhoto: "photos/story-beach2.jpg",
+  story: [
+    "2016 年秋天，是威諺到美國的第一年。社區大學的化學課上，原本的實驗組員退選了，為了確認實驗內容，威諺有了契機，第一次找明明搭了話。",
+    "那時明明剛結束一段感情，所以我們用緩慢、輕鬆的步調認識彼此。2017 年新年，威諺問明明要不要交往，明明先是堅定地拒絕了，但是五天之後，威諺卻收到一封簡訊：「我覺得我們會走得很遠，我不想錯過。」就這樣，我們決定試試看。",
+    "這些年，我們經歷了三次遠距離、一場疫情，還有大大小小的時差，也一起上山下海、照顧動物。從無到有，我們一起學著生活，一起度過難關：從親手蓋出一台露營車，到一步一步走完 800 公里的朝聖之路；從一個人的大夜班對上另一個人的早晨，到帶著憨吉在加勒比海的小島上團聚一起。一路上有不少手忙腳亂的時候，但回頭看，每一段冒險都是我們寶貴的回憶。我們像一支默契十足的隊伍，一起克服每一個挑戰，也在這些不容易的日子裡，更加確定彼此就是對的人生伴侶。",
+    "繞了一大圈，我們一起走到了這裡。2027 年，我們回到臺灣，想把這份喜悅分享給你。"
+  ],
+  timeline: [
+    {when:"2016 – 2017", title:"社區大學相遇", text:"在社區大學的化學課認識，隔年新年在一起，之後一起前往 UC Davis 打拼學業。", photo:"photos/2016-starbucks.jpg", pos:"50% 0%", tall:true},
+    {when:"2020", title:"開著露營車四處冒險", text:"疫情最嚴重的時候，我們親手蓋了一台露營車，一路探索加州的自然風景。", photo:"photos/2020-van-z2.jpg"},
+    {when:"2021", title:"憨吉加入，組成小家庭", text:"家裡多了新成員憨吉。威諺拿到獸護執照，從大夜班做起；明明在家上班。作息相反，但我們總會找到陪伴彼此的時間。", photo:"photos/2021-hanji.jpg", pos:"40% 100%"},
+    {when:"2023", title:"朝聖之路 800 公里", text:"存錢走完西班牙朝聖之路，也確定了想一起走完往後的每一天。同一年，威諺決定到加勒比海的聖克里斯多福及尼維斯攻讀獸醫博士。", photo:"photos/2023-camino.jpg", pos:"50% 37%", tall:true},
+    {when:"2025", title:"在島上全家團聚", text:"撐過一年作息差半天的時差後，明明換到可以遠距的工作，帶著憨吉來到島上，一家人再次住在一起，並探索美麗的聖克里斯多福。", photo:"photos/2025-island.jpg", pos:"50% 100%"},
+    {when:"2027", title:"完成學業，回家辦婚禮", text:"學業告一段落，兩人也在各自的跑道上持續努力。回臺灣辦婚禮，到日本走熊野古道度蜜月，然後再一起回美國打拼！", photo:"photos/2027-beach.jpg", tall:true}
+  ],
+  gallery: ["photos/gallery-7.jpg","photos/gallery-2.jpg","photos/gallery-3.jpg","photos/gallery-6.jpg","photos/gallery-5.jpg","photos/gallery-4.jpg","photos/gallery-1.jpg","photos/gallery-8.jpg","photos/gallery-9.jpg","photos/gallery-10.jpg","photos/gallery-11.jpg","photos/gallery-12.jpg","photos/gallery-13.jpg"],
+  thanks: [
+    "謝謝你一路以來的照顧與祝福。這盒喜餅，是我們想跟你分享的一點甜。",
+    "很高興人生中重要的這一刻，有你在。希望之後的日子，也能常常見面。"
+  ]
+};
+/* ===== 以下不用修改 ===== */
+
+const pals=[["#f6b39a","#f7dcc4","#c9535c"],["#f3c7a0","#fbe9d2","#b3485a"],["#e9a3a7","#f8d9d4","#8f2e3e"],["#f1b77f","#fae3c3","#a8452c"],["#d99aab","#f5d6dc","#7a2a44"],["#f5c79b","#fbecd8","#b9424a"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let n=0;
+function ph(i,label){
+  const [a,b,c]=pals[i%pals.length],id="g"+(n++);
+  return `<svg class="ph" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label||"照片")}（照片預留位置）">
+  <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+  <rect width="400" height="400" fill="url(#${id})"/>
+  <circle cx="290" cy="150" r="46" fill="#fff6e8" opacity=".85"/>
+  <path d="M0 290 Q100 230 200 270 T400 250 V400 H0Z" fill="${c}" opacity=".35"/>
+  <path d="M0 330 Q120 290 240 320 T400 310 V400 H0Z" fill="${c}" opacity=".6"/>
+  <g fill="${c}"><circle cx="178" cy="226" r="13"/><path d="M164 244 h28 l6 60 h-40z"/><circle cx="222" cy="222" r="13"/><path d="M208 240 h28 l10 64 h-48z"/></g>
+  <path d="M194 266 h14" stroke="${c}" stroke-width="6" stroke-linecap="round"/>
+  ${label?`<text x="200" y="372" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="20" fill="#fff">${esc(label)}</text>`:""}</svg>`;
+}
+const pic=(src,i,label,pos)=>src?`<img src="${esc(src)}" alt="${esc(label)}" loading="lazy"${pos?` style="object-position:${esc(pos)}"`:""}>`:ph(i,label);
+const $=id=>document.getElementById(id);
+
+$("date").textContent=SITE.date;
+$("heroPic").innerHTML=pic(SITE.heroPhoto,0,"我們的合照",SITE.heroPos);
+$("storyPic").innerHTML=pic(SITE.storyPhoto,2,"");
+$("storyText").innerHTML=SITE.story.map(p=>`<p>${esc(p)}</p>`).join("");
+$("steps").innerHTML=SITE.timeline.map((t,i)=>`<li class="step"><span class="dot">${i+1}</span>
+  <div><div class="when">${esc(t.when)}</div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div>
+  <div class="pic${t.tall?" tall":""}">${pic(t.photo,i+1,t.title,t.pos)}</div></li>`).join("");
+const one=SITE.gallery.map((g,i)=>pic(g,i+3,"照片 "+(i+1)));
+$("track").innerHTML=[0,1,2].map(k=>one.map(f=>`<figure${k===1?"":' aria-hidden="true"'}>${f}</figure>`).join("")).join("");
+$("thanksText").innerHTML=SITE.thanks.map(p=>`<p>${esc(p)}</p>`).join("");
+
+const track=$("track");
+const go=d=>{const f=track.querySelector("figure");const w=f?f.getBoundingClientRect().width+14:300;track.scrollBy({left:d*w,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+$("prev").addEventListener("click",()=>go(-1));
+$("next").addEventListener("click",()=>go(1));
+const figs=track.children,gn=SITE.gallery.length;
+const setW=()=>figs[gn].offsetLeft-figs[0].offsetLeft;
+const home=()=>{track.scrollLeft=setW()};
+let tm;
+track.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(()=>{const w=setW(),x=track.scrollLeft;if(x<w*0.5)track.scrollLeft=x+w;else if(x>=w*1.5)track.scrollLeft=x-w;},140)},{passive:true});
+const galRO=new ResizeObserver(home);galRO.observe(track);
+track.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}});
+}
+</script>
+</body>
+</html>
